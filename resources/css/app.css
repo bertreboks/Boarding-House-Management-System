@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --secure-ink: #06100b;
+    --secure-base: #090d0c;
+    --secure-base-2: #0f1513;
+    --secure-panel: #151b1a;
+    --secure-panel-2: #1d2523;
+    --secure-line: #2d3935;
+    --secure-line-strong: #42514b;
+    --secure-text: #f4fff8;
+    --secure-muted: #a8b8af;
+    --secure-soft: #dfffe7;
+    --secure-accent: #a7ff45;
+    --secure-accent-2: #09d875;
+    --secure-accent-3: #5ce899;
+    --secure-wash: rgba(167, 255, 69, 0.12);
+    --secure-glow: rgba(9, 216, 117, 0.32);
+}
+
+.secure-theme {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(9, 216, 117, 0.62) 0, rgba(9, 216, 117, 0.18) 18rem, transparent 34rem),
+        radial-gradient(circle at 88% 4%, rgba(167, 255, 69, 0.26) 0, transparent 24rem),
+        linear-gradient(135deg, #0ecf6e 0%, #09100d 22%, #090d0c 61%, #07170f 100%) !important;
+    color: var(--secure-text) !important;
+}
+
+.secure-theme::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(244, 255, 248, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 255, 248, 0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 72%);
+}
+
+.secure-theme .brand-mark {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.secure-theme .brand-logo {
+    filter: saturate(1.08) contrast(1.04);
+}
+
+.secure-theme .sidebar-logo {
+    height: 72px;
+    max-width: 224px;
+    margin-inline: auto;
+}
+
+.secure-theme .landing-logo {
+    width: min(420px, 86vw);
+    height: auto;
+    max-height: 150px;
+}
+
+@media (max-width: 1023px) {
+    .secure-theme .sidebar-logo {
+        height: 58px;
+        max-width: 190px;
+        margin-inline: 0;
+    }
+}
+
+.secure-theme main,
+.secure-theme .lg\:ml-72 {
+    position: relative;
+}
+
+.secure-theme .bg-slate-100,
+.secure-theme .bg-slate-50 {
+    background-color: rgba(21, 27, 26, 0.78) !important;
+}
+
+.secure-theme .bg-white {
+    background:
+        linear-gradient(145deg, rgba(29, 37, 35, 0.95), rgba(15, 21, 19, 0.95)) !important;
+}
+
+.secure-theme aside.bg-white {
+    background: rgba(9, 13, 12, 0.92) !important;
+    backdrop-filter: blur(18px);
+}
+
+.secure-theme .bg-slate-900 {
+    background: linear-gradient(135deg, var(--secure-accent), var(--secure-accent-2)) !important;
+    color: var(--secure-ink) !important;
+    box-shadow: 0 0 0 1px rgba(223, 255, 231, 0.18), 0 14px 34px rgba(9, 216, 117, 0.28) !important;
+}
+
+.secure-theme .border-slate-100,
+.secure-theme .border-slate-200,
+.secure-theme .border-slate-300,
+.secure-theme .border-emerald-200,
+.secure-theme .border-amber-200,
+.secure-theme .border-rose-200,
+.secure-theme .border-rose-300 {
+    border-color: var(--secure-line) !important;
+}
+
+.secure-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.secure-theme .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--secure-line) !important;
+}
+
+.secure-theme .ring-1,
+.secure-theme .ring-slate-200 {
+    box-shadow: inset 0 0 0 1px rgba(223, 255, 231, 0.1), 0 22px 60px rgba(0, 0, 0, 0.28) !important;
+}
+
+.secure-theme .shadow-sm {
+    box-shadow: 0 18px 52px rgba(0, 0, 0, 0.24) !important;
+}
+
+.secure-theme .text-slate-950,
+.secure-theme .text-slate-900,
+.secure-theme .text-slate-800 {
+    color: var(--secure-text) !important;
+}
+
+.secure-theme .text-slate-700,
+.secure-theme .text-slate-600,
+.secure-theme .text-slate-500,
+.secure-theme .text-emerald-800,
+.secure-theme .text-amber-800,
+.secure-theme .text-rose-800,
+.secure-theme .text-rose-700 {
+    color: var(--secure-muted) !important;
+}
+
+.secure-theme a,
+.secure-theme .font-medium.text-slate-800,
+.secure-theme .font-semibold.text-slate-950 {
+    color: var(--secure-soft) !important;
+}
+
+.secure-theme a:hover {
+    color: var(--secure-accent) !important;
+}
+
+.secure-theme .bg-emerald-50,
+.secure-theme .bg-amber-50,
+.secure-theme .bg-rose-50 {
+    background: rgba(167, 255, 69, 0.1) !important;
+    color: var(--secure-soft) !important;
+}
+
+.secure-theme table {
+    color: var(--secure-text);
+}
+
+.secure-theme thead,
+.secure-theme thead.bg-slate-50 {
+    background: rgba(6, 16, 11, 0.72) !important;
+}
+
+.secure-theme tbody tr {
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.secure-theme tbody tr:hover {
+    background: rgba(167, 255, 69, 0.055);
+}
+
+.secure-theme input,
+.secure-theme select,
+.secure-theme textarea {
+    background: rgba(6, 16, 11, 0.84) !important;
+    border-color: var(--secure-line-strong) !important;
+    color: var(--secure-text) !important;
+    outline: none;
+    box-shadow: inset 0 0 0 1px transparent;
+}
+
+.secure-theme input:focus,
+.secure-theme select:focus,
+.secure-theme textarea:focus {
+    border-color: var(--secure-accent-2) !important;
+    box-shadow: 0 0 0 3px rgba(9, 216, 117, 0.18) !important;
+}
+
+.secure-theme input::placeholder,
+.secure-theme textarea::placeholder {
+    color: rgba(168, 184, 175, 0.74);
+}
+
+.secure-theme option {
+    background: var(--secure-base-2);
+    color: var(--secure-text);
+}
+
+.secure-theme input[type="checkbox"] {
+    accent-color: var(--secure-accent-2);
+}
+
+.secure-theme button,
+.secure-theme a.rounded-md,
+.secure-theme a.rounded-lg {
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.secure-theme button:hover,
+.secure-theme a.rounded-md:hover,
+.secure-theme a.rounded-lg:hover {
+    transform: translateY(-1px);
+}
+
+.secure-theme button:not(.bg-slate-900),
+.secure-theme a.border {
+    background: rgba(21, 27, 26, 0.72) !important;
+    border-color: var(--secure-line-strong) !important;
+    color: var(--secure-soft) !important;
+}
+
+.secure-theme button:not(.bg-slate-900):hover,
+.secure-theme a.border:hover,
+.secure-theme [class*="hover:bg-slate-50"]:hover,
+.secure-theme [class*="hover:bg-slate-100"]:hover,
+.secure-theme [class*="hover:bg-white"]:hover,
+.secure-theme [class*="hover:bg-rose-50"]:hover {
+    background: var(--secure-wash) !important;
+    border-color: var(--secure-accent-2) !important;
+    color: var(--secure-accent) !important;
+}
+
+.secure-theme nav a {
+    border: 1px solid transparent;
+}
+
+.secure-theme nav a.bg-slate-900 {
+    border-color: rgba(223, 255, 231, 0.2);
+}
+
+.secure-theme nav a:not(.bg-slate-900) {
+    color: var(--secure-muted) !important;
+}
+
+.secure-theme nav a:not(.bg-slate-900):hover {
+    background: rgba(167, 255, 69, 0.08) !important;
+    border-color: var(--secure-line);
+    color: var(--secure-soft) !important;
+}
+
+.secure-theme .rounded-lg,
+.secure-theme .rounded-md {
+    border-radius: 8px;
+}
+
+.secure-theme dl dt,
+.secure-theme label {
+    color: var(--secure-muted) !important;
+}
+
+.secure-theme dl dd,
+.secure-theme td,
+.secure-theme th {
+    color: inherit;
+}
+
+.secure-theme .pagination,
+.secure-theme nav[role="navigation"] {
+    color: var(--secure-muted);
+}
+
+.secure-theme nav[role="navigation"] a,
+.secure-theme nav[role="navigation"] span {
+    background: rgba(21, 27, 26, 0.78) !important;
+    border-color: var(--secure-line) !important;
+    color: var(--secure-muted) !important;
+}
+
+.secure-theme nav[role="navigation"] span[aria-current="page"] span {
+    background: linear-gradient(135deg, var(--secure-accent), var(--secure-accent-2)) !important;
+    color: var(--secure-ink) !important;
+}
