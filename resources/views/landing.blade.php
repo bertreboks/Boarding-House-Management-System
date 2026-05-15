@@ -24,15 +24,5 @@
             </p>
         </div>
 
-        <div class="rounded-lg bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <h2 class="text-lg font-semibold text-slate-950">Included modules</h2>
-            <div class="mt-5 grid gap-3 sm:grid-cols-2">
-                @foreach (['Room Management', 'Tenant Management', 'Billing', 'Payments', 'Maintenance', 'Reports'] as $module)
-                    <div class="rounded-md border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700">
-                        {{ $module }}
-                    </div>
-                @endforeach
-            </div>
-        </div>
     </section>
 @endsection

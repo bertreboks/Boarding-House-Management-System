@@ -13,9 +13,6 @@ use Illuminate\Support\Facades\DB;
 
 class TenantController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $tenants = Tenant::with(['room', 'user'])
@@ -41,9 +38,6 @@ class TenantController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('admin.tenants.create', [
@@ -54,9 +48,6 @@ class TenantController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreTenantRequest $request)
     {
         $tenant = DB::transaction(function () use ($request) {
@@ -69,9 +60,6 @@ class TenantController extends Controller
         return redirect()->route('admin.tenants.show', $tenant)->with('success', 'Tenant record created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Tenant $tenant)
     {
         $tenant->load(['user', 'room', 'bills.payments', 'payments.bill', 'maintenanceRequests.room']);
@@ -79,9 +67,6 @@ class TenantController extends Controller
         return view('admin.tenants.show', compact('tenant'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Tenant $tenant)
     {
         return view('admin.tenants.edit', [
@@ -98,9 +83,6 @@ class TenantController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateTenantRequest $request, Tenant $tenant)
     {
         DB::transaction(function () use ($request, $tenant) {
@@ -116,9 +98,6 @@ class TenantController extends Controller
         return redirect()->route('admin.tenants.show', $tenant)->with('success', 'Tenant record updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Tenant $tenant)
     {
         $room = $tenant->room;

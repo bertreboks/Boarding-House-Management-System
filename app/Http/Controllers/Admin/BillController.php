@@ -13,9 +13,6 @@ use Illuminate\Support\Facades\DB;
 
 class BillController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         Bill::where('due_date', '<', today())
@@ -42,9 +39,6 @@ class BillController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('admin.bills.create', [
@@ -60,9 +54,6 @@ class BillController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreBillRequest $request)
     {
         $bill = DB::transaction(function () use ($request) {
@@ -100,9 +91,6 @@ class BillController extends Controller
         return redirect()->route('admin.bills.show', $bill)->with('success', 'Bill created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Bill $bill)
     {
         $bill->load(['tenant', 'room', 'payments' => fn ($query) => $query->latest('payment_date')]);
@@ -111,9 +99,6 @@ class BillController extends Controller
         return view('admin.bills.show', compact('bill'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Bill $bill)
     {
         $bill->load('tenant.room');
@@ -125,9 +110,6 @@ class BillController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateBillRequest $request, Bill $bill)
     {
         DB::transaction(function () use ($request, $bill) {
@@ -167,9 +149,6 @@ class BillController extends Controller
         return redirect()->route('admin.bills.show', $bill)->with('success', 'Bill updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Bill $bill)
     {
         if ($bill->payments()->exists()) {

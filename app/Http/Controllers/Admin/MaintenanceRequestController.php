@@ -12,9 +12,6 @@ use Illuminate\Http\Request;
 
 class MaintenanceRequestController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $maintenanceRequests = MaintenanceRequest::with(['tenant', 'room'])
@@ -32,9 +29,6 @@ class MaintenanceRequestController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('admin.maintenance-requests.create', [
@@ -46,9 +40,6 @@ class MaintenanceRequestController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreMaintenanceRequest $request)
     {
         $maintenanceRequest = MaintenanceRequest::create($request->validated());
@@ -58,9 +49,6 @@ class MaintenanceRequestController extends Controller
             ->with('success', 'Maintenance request created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(MaintenanceRequest $maintenanceRequest)
     {
         $maintenanceRequest->load(['tenant', 'room']);
@@ -68,9 +56,6 @@ class MaintenanceRequestController extends Controller
         return view('admin.maintenance-requests.show', compact('maintenanceRequest'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(MaintenanceRequest $maintenanceRequest)
     {
         return view('admin.maintenance-requests.edit', [
@@ -82,9 +67,6 @@ class MaintenanceRequestController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateMaintenanceRequest $request, MaintenanceRequest $maintenanceRequest)
     {
         $maintenanceRequest->update($request->validated());
@@ -94,9 +76,6 @@ class MaintenanceRequestController extends Controller
             ->with('success', 'Maintenance request updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(MaintenanceRequest $maintenanceRequest)
     {
         $maintenanceRequest->delete();

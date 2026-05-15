@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\Storage;
 
 class RoomController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $filters = $request->only(['status', 'type', 'floor']);
@@ -36,9 +33,6 @@ class RoomController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('admin.rooms.create', [
@@ -48,9 +42,6 @@ class RoomController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreRoomRequest $request)
     {
         $data = $request->validated();
@@ -65,9 +56,6 @@ class RoomController extends Controller
         return redirect()->route('admin.rooms.show', $room)->with('success', 'Room created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Room $room)
     {
         $room->load(['tenants' => fn ($query) => $query->latest(), 'bills.payments', 'maintenanceRequests.tenant']);
@@ -75,9 +63,6 @@ class RoomController extends Controller
         return view('admin.rooms.show', compact('room'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Room $room)
     {
         return view('admin.rooms.edit', [
@@ -87,9 +72,6 @@ class RoomController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateRoomRequest $request, Room $room)
     {
         $data = $request->validated();
@@ -110,9 +92,6 @@ class RoomController extends Controller
         return redirect()->route('admin.rooms.show', $room)->with('success', 'Room updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Room $room)
     {
         if ($room->tenants()->exists() || $room->bills()->exists() || $room->maintenanceRequests()->exists()) {

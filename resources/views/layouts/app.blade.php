@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Boarding House Management System')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/unistay-logo.png') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="secure-theme min-h-screen bg-slate-100 text-slate-900 antialiased">
     @auth

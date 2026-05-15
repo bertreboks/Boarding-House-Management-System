@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $payments = Payment::with(['bill.room', 'tenant'])
@@ -25,9 +22,6 @@ class PaymentController extends Controller
         return view('admin.payments.index', compact('payments'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         $selectedBill = request('bill_id') ? Bill::with(['tenant', 'room', 'payments'])->find(request('bill_id')) : null;
@@ -40,9 +34,6 @@ class PaymentController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StorePaymentRequest $request)
     {
         $payment = DB::transaction(function () use ($request) {
@@ -55,9 +46,6 @@ class PaymentController extends Controller
         return redirect()->route('admin.payments.show', $payment)->with('success', 'Payment recorded successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Payment $payment)
     {
         $payment->load(['bill.room', 'tenant']);
@@ -65,25 +53,16 @@ class PaymentController extends Controller
         return view('admin.payments.show', compact('payment'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Payment $payment)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Payment $payment)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Payment $payment)
     {
         //
